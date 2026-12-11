@@ -23,7 +23,7 @@ def is_negation(word):
 def analysis(review):
     pairs = []
     negate_for = 0
-    booast = 1
+    boost = 1
     but_weight = 1
 
     for original in review.split():
@@ -32,7 +32,7 @@ def analysis(review):
 
         if is_negation(word):
             negate_for = NEGATION_WINDOW if USE_NEGATION_WINDOW else 999
-            pairs.append(original, 0)
+            pairs.append((original, 0))
             continue
         if word == "but" and USE_BUT_RULE:
             but_weight = 2
@@ -49,7 +49,7 @@ def analysis(review):
     return pairs
 
 def mood_score(review):
-    return sum(points for _, points in analyse(review))
+    return sum(points for _, points in analysis(review))
 
 def classify(review):
     score = mood_score(review)
@@ -66,7 +66,7 @@ TEST_REVIEWS = [
     ("This is not good at all", "NEGATIVE"),
     ("Not bad for the price", "POSITIVE"),
     ("It arrived on Tuesday in a blue box", "NEUTRAL"),
-    ("The screen is great but the battery life is terrible", "NEGATIVE")
+    ("The screen is great but the battery life is terrible", "NEGATIVE"),
     ("Great, it broke on day one.", "NEGATIVE"),
     ("I never thought it would be this good, totally worth it.", "POSTIVIE"),
     ("Totally disapointed, the strap broke it a week", "NEGATIVE")
